@@ -45,7 +45,7 @@
 			<nav>
 				<a href="$site.page('').link()">home</a>
 				<a href="$site.page('categories').link()">categories</a>
-				<a href="https://github.com/ErickJ3/erickto.dev">source</a>
+				<a href="https://github.com/ErickJ3/blog">source</a>
 				<a href="https://github.com/ErickJ3">github</a>
 				<a href="$site.page('about').link()">about</a>
 			</nav>
