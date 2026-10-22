@@ -1,0 +1,26 @@
+<extend template="base.shtml">
+<head id="head">
+	<meta property="og:type" content="article">
+	<meta property="article:published_time" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
+	<ctx :loop="$page.tags">
+		<meta property="article:tag" content="$loop.it">
+	</ctx>
+</head>
+<main id="main">
+	<h1 :text="$page.title"></h1>
+	<p class="meta">
+		<time :text="$page.date.format('2006-01-02')"></time>
+		<span :loop="$page.tags">
+			<a class="tag" href="$site.page('categories').link().suffix('#', $loop.it)" :text="$loop.it"></a>
+		</span>
+	</p>
+	<article class="post" :html="$page.content()"></article>
+	<nav id="prev-next">
+		<div :if="$page.prevPage?()">
+			<a href="$if.link()">← <span :text="$if.title"></span></a>
+		</div>
+		<div :if="$page.nextPage?()">
+			<a href="$if.link()"><span :text="$if.title"></span> →</a>
+		</div>
+	</nav>
+</main>

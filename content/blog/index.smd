@@ -1,0 +1,13 @@
+---
+.title = "posts",
+.description = "Every post on erickto.dev, newest first.",
+.date = .date("2026-10-22T00:00:00"),
+.layout = "blog.shtml",
+.alternatives = [.{
+    .name = "rss",
+    .layout = "blog.xml",
+    .output = "index.xml",
+}],
+---
+
+Every post, newest first. Also available [via RSS]($link.alternative('rss')).

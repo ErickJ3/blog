@@ -1,0 +1,68 @@
+---
+.title = "about",
+.description = "Erick Jesus, software engineer",
+.date = .date("2026-10-22T00:00:00"),
+.layout = "man.shtml",
+---
+
+# NAME
+
+erick — Erick Jesus
+
+# SYNOPSIS
+
+**erick** [*OPTIONS*]
+
+# DESCRIPTION
+
+Programmer making sure messages reach their destination
+
+# OPTIONS
+
+## [\-\-read](/)
+
+Prints whatever got written down lately
+
+## [\-\-grep]($link.page('categories'))
+
+Filters posts by topic
+
+## [\-\-hey](https://www.linkedin.com/in/erick-jesus-b265431a0)
+
+Opens a connection, response time may vary
+
+## [\-\-source](https://github.com/ErickJ3/erickto.dev)
+
+Dumps the source of this very page
+
+# PROJECTS
+
+[raptor](https://github.com/ErickJ3/raptor),
+[faze](https://github.com/ErickJ3/faze),
+[more...](https://github.com/ErickJ3?tab=repositories)
+
+# SUPPORTED EXTENSIONS
+
+\*.rs, \*.zig, \*.c\
+\*.go, \*.ts
+
+# ENVIRONMENT VARIABLES
+
+## LANG
+
+pt_BR.utf-8, en_US.utf-8
+
+# FILES
+
+## /var/run/job
+
+Currently running
+
+# SEE ALSO
+
+[github(1)](https://github.com/ErickJ3),
+[linkedin(1)](https://www.linkedin.com/in/erick-jesus-b265431a0)
+
+# KNOWN BUGS
+
+Will eventually rewrite it in some other language.

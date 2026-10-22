@@ -1,0 +1,4 @@
+public/
+.zig-cache/
+.wrangler/
+.DS_Store

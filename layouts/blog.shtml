@@ -1,0 +1,15 @@
+<extend template="base.shtml">
+<head id="head">
+	<meta property="og:type" content="website">
+</head>
+<main id="main">
+	<h1 :text="$page.title"></h1>
+	<div :html="$page.content()"></div>
+	<h2>ls -t posts/</h2>
+	<ul class="ls" :loop="$site.page('blog').subpages()">
+		<li>
+			<time :text="$loop.it.date.format('2006-01-02')"></time>
+			<a href="$loop.it.link()" :text="$loop.it.title"></a>
+		</li>
+	</ul>
+</main>
