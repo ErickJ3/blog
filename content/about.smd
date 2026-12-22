@@ -2,67 +2,27 @@
 .title = "about",
 .description = "Erick Jesus, software engineer",
 .date = .date("2026-10-22T00:00:00"),
-.layout = "man.shtml",
+.layout = "about.shtml",
 ---
 
-# NAME
+I'm Erick, a software engineer based in São Paulo, Brazil. I make sure messages
+reach their destination, from the person who has the problem to the product that
+solves it.
 
-erick — Erick Jesus
+I started in 2017 as a freelancer, making web and mobile apps. At
+[TradeMap](https://trademap.com.br) I built the chat where investors talk to
+their advisors. At [banco BV](https://www.bv.com.br) I proposed the change that
+took a platform used by 10+ teams from seconds to milliseconds.
 
-# SYNOPSIS
+As a consultant I built HR chatbots for a global food company, and worked with
+its team in Turkey on theirs. At [JHSF](https://jhsf.com.br) I turned a full day
+of manual work into something that runs by itself. The latest stop is
+[Harumi](https://harumi.io), an AI platform for factory planning.
 
-**erick** [*OPTIONS*]
+On my own time I make
+[open-source tools](https://github.com/ErickJ3?tab=repositories). This site is
+[open too](https://github.com/ErickJ3/blog), built with
+[zine](https://zine-ssg.io) until I rewrite it in another language.
 
-# DESCRIPTION
-
-Programmer making sure messages reach their destination
-
-# OPTIONS
-
-## [\-\-read](/)
-
-Prints whatever got written down lately
-
-## [\-\-grep]($link.page('categories'))
-
-Filters posts by topic
-
-## [\-\-hey](https://www.linkedin.com/in/erick-jesus-b265431a0)
-
-Opens a connection, response time may vary
-
-## [\-\-source](https://github.com/ErickJ3/blog)
-
-Dumps the source of this very page
-
-# PROJECTS
-
-[raptor](https://github.com/ErickJ3/raptor),
-[faze](https://github.com/ErickJ3/faze),
-[more...](https://github.com/ErickJ3?tab=repositories)
-
-# SUPPORTED EXTENSIONS
-
-\*.rs, \*.zig, \*.c\
-\*.go, \*.ts
-
-# ENVIRONMENT VARIABLES
-
-## LANG
-
-pt_BR.utf-8, en_US.utf-8
-
-# FILES
-
-## /var/run/job
-
-Currently running
-
-# SEE ALSO
-
-[github(1)](https://github.com/ErickJ3),
-[linkedin(1)](https://www.linkedin.com/in/erick-jesus-b265431a0)
-
-# KNOWN BUGS
-
-Will eventually rewrite it in some other language.
+My full CV is on [LinkedIn](https://www.linkedin.com/in/erick-jesus-b265431a0).
+Say hey there, response time may vary.
