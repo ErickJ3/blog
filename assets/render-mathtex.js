@@ -1,8 +1,13 @@
-let eqns = document.querySelectorAll("script[type='math/tex']");
-for (let i=eqns.length-1; i>=0; i--) {
-    let eqn = eqns[i];
-    let src = eqn.text;
-    let d = eqn.closest('p') == null;
-    eqn.outerHTML = temml.renderToString(src, { displayMode: d });
-}
+const eqns = document.querySelectorAll("script[type='math/tex']");
 
+if (eqns.length > 0) {
+    const temmlScript = document.createElement("script");
+    temmlScript.src = document.currentScript.dataset.temml;
+    temmlScript.onload = () => {
+        for (const eqn of eqns) {
+            const displayMode = eqn.closest("p") == null;
+            eqn.outerHTML = temml.renderToString(eqn.text, { displayMode });
+        }
+    };
+    document.head.append(temmlScript);
+}
