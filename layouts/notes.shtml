@@ -1,0 +1,14 @@
+<extend template="base.shtml">
+<head id="head">
+	<meta property="og:type" content="website">
+</head>
+<main id="main">
+	<h1 :text="$page.title"></h1>
+	<p>Quick thoughts, newest first.</p>
+	<ctx :if="$page.wordCount().eq(0)">
+		<p>Nothing written down yet.</p>
+	</ctx>
+	<ctx :if="$page.wordCount().gt(0)">
+		<div class="notes" :html="$page.content()"></div>
+	</ctx>
+</main>

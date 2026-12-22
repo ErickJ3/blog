@@ -1,0 +1,7 @@
+---
+.title = "notes",
+.description = "Quick thoughts by Erick Jesus, newest first.",
+.date = .date("2026-12-22T00:00:00"),
+.layout = "notes.shtml",
+// Newest note goes first: a "# 2026.12.23" line, then the text.
+---

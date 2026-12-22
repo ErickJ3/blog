@@ -44,6 +44,7 @@
 		<nav aria-label="Site">
 			<a href="$site.page('').link()" aria-current="$page.link().eql('/').then('page', 'false')">home</a>
 			<a href="$site.page('blog').link()" aria-current="$page.link().eql('/blog/').then('page', $page.link().startsWith('/blog/').or($page.link().eql('/categories/')).then('true', 'false'))">posts</a>
+			<a href="$site.page('notes').link()" aria-current="$page.link().eql('/notes/').then('page', 'false')">notes</a>
 			<a href="$site.page('about').link()" aria-current="$page.link().eql('/about/').then('page', 'false')">about</a>
 			<a href="https://github.com/ErickJ3">github</a>
 		</nav>

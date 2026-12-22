@@ -11,5 +11,5 @@
 ---
 
 Hi, I'm Erick. This is my corner of the internet:
-notes, [posts]($link.page('blog')) and whatever else I
+[notes]($link.page('notes')), [posts]($link.page('blog')) and whatever else I
 feel like writing down.

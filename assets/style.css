@@ -260,6 +260,13 @@ figure {
   display: inline-block;
 }
 
+.notes h2 {
+  margin-top: 3rem;
+  color: var(--quiet);
+  font-size: var(--small);
+  font-weight: 400;
+}
+
 body > nav {
   display: flex;
   flex-wrap: wrap;
