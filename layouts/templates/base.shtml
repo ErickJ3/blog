@@ -20,7 +20,7 @@
 			<meta property="og:description" content="$site.page('').description">
 		</ctx>
 		<meta name="author" content="Erick Jesus">
-		<meta name="theme-color" content="#111111">
+		<meta name="theme-color" content="#ffffff">
 		<link rel="canonical" href="$site.host_url.addPath($page.link())">
 		<meta property="og:site_name" content="$site.title">
 		<meta property="og:url" content="$site.host_url.addPath($page.link())">
@@ -38,29 +38,14 @@
 		<super>
 	</head>
 	<body>
-		<header>
-			<a class="prompt" href="$site.page('').link()">
-				<span class="user">erick</span>@<span class="host" :text="$site.title"></span>:<span class="path" :text="$page.link().prefix('~')"></span>$
-				<span class="cursor" aria-hidden="true"></span>
-			</a>
-			<nav>
-				<a href="$site.page('').link()">home</a>
-				<a href="$site.page('categories').link()">categories</a>
-				<a href="https://github.com/ErickJ3/blog">source</a>
-				<a href="https://github.com/ErickJ3">github</a>
-				<a href="$site.page('about').link()">about</a>
-			</nav>
-		</header>
 		<main id="main">
 			<super>
 		</main>
-		<footer>
-			<pre aria-hidden="true">-- EOF --</pre>
-			<p class="small">
-				<a href="$site.page('blog').link().suffix('index.xml')">rss</a>
-				· built with <a href="https://zine-ssg.io">zine</a>
-			</p>
-			<img src="$site.asset('under-construction.gif').link()" width="90" alt="Under construction">
-		</footer>
+		<nav aria-label="Site">
+			<a href="$site.page('').link()" aria-current="$page.link().eql('/').then('page', 'false')">home</a>
+			<a href="$site.page('blog').link()" aria-current="$page.link().eql('/blog/').then('page', $page.link().startsWith('/blog/').or($page.link().eql('/categories/')).then('true', 'false'))">posts</a>
+			<a href="$site.page('about').link()" aria-current="$page.link().eql('/about/').then('page', 'false')">about</a>
+			<a href="https://github.com/ErickJ3">github</a>
+		</nav>
 	</body>
 </html>

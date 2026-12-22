@@ -1,35 +1,37 @@
-:root {
-  --light-yellow: #e5c07b;
-  --dark-yellow: #d19a66;
-  --blue: #61afef;
-  --cyan: #56b6c2;
-  --green: #98c379;
-  --light-red: #e06c75;
-  --dark-red: #be5046;
-  --comment-gray: #5c6370;
-  --magenta: #c678dd;
+pre {
+  margin: 0 -1rem 1.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 0.8rem;
+  background: var(--wash);
+  color: #3f3f46;
+  font: 0.8125rem/1.75 var(--mono);
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
 }
 
-pre {
-  border-top: 1px dotted #6b6b6b;
-  border-bottom: 1px dotted #6b6b6b;
-  padding: 10px 5px;
+pre code {
+  font: inherit;
 }
 
 /* Zine tags each token with every matching tree-sitter capture; the last class is the most specific one. */
-pre code [class^="punctuation"] { color: #888; }
-pre code .operator { color: var(--cyan); }
-pre code [class^="keyword"] { color: var(--magenta); }
-pre code .string { color: var(--green); }
-pre code .embedded { color: var(--light-red); }
-pre code .number,
-pre code [class$="boolean"],
-pre code .constant_builtin { color: var(--dark-yellow); }
-pre code [class$=" type"],
-pre code [class$="type_builtin"] { color: var(--light-yellow); }
-pre code .property { color: var(--light-red); }
-pre code [class$="function"],
-pre code [class$="function_call"],
-pre code .function_method,
-pre code [class$="function_builtin"] { color: var(--blue); }
-pre code .comment { color: var(--comment-gray); font-style: italic; }
+pre code :is([class^="keyword"], [class$=" type"], [class$="function"], .constructor) {
+  color: var(--ink);
+}
+
+pre code [class^="keyword"] {
+  font-weight: 600;
+}
+
+pre code :is([class^="punctuation"], .operator, .delimiter, .comment) {
+  color: var(--quiet);
+}
+
+pre code .comment {
+  font-style: italic;
+}
+
+/* Zine's Haskell grammar tags every lowercase identifier with contradictory captures, so none of them can be trusted for color. */
+pre code.haskell .keyword_debug {
+  color: inherit;
+}

@@ -7,15 +7,18 @@
 	</ctx>
 </head>
 <main id="main">
-	<h1 :text="$page.title"></h1>
-	<p class="meta">
-		<time :text="$page.date.format('2006-01-02')"></time>
-		<span :loop="$page.tags">
-			<a class="tag" href="$site.page('categories').link().suffix('#', $loop.it)" :text="$loop.it"></a>
-		</span>
-	</p>
-	<article class="post" :html="$page.content()"></article>
-	<nav id="prev-next">
+	<article>
+		<h1 :text="$page.title"></h1>
+		<p class="meta">
+			<time :text="$page.date.format('2006.01.02')" datetime="$page.date.format('2006-01-02')"></time>
+			<ctx :loop="$page.tags">
+				<a href="$site.page('categories').link().suffix('#', $loop.it)" :text="$loop.it"></a>
+			</ctx>
+			<span><ctx :text="$page.wordCount()"></ctx> words</span>
+		</p>
+		<div :html="$page.content()"></div>
+	</article>
+	<nav id="prev-next" aria-label="Other posts">
 		<div :if="$page.prevPage?()">
 			<a href="$if.link()">← <span :text="$if.title"></span></a>
 		</div>

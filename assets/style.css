@@ -1,258 +1,389 @@
+/* Hiragino draws Greek letters at full width and the ellipsis at mid-height, both wrong in English text. */
+@font-face {
+  font-family: "Latin Fixes";
+  src: local("Helvetica Neue"), local("Arial");
+  unicode-range: U+370-3FF, U+2026;
+}
+
 :root {
-  --bg: #111;
-  --fg: #ccc;
-  --bright: #eee;
-  --dim: #6b6b6b;
-  --green: #8ec07c;
-  --amber: #e5c07b;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  color-scheme: dark;
+  --ink: #18181b;
+  --text: #27272a;
+  --quiet: #71717a;
+  --line: #e4e4e7;
+  --wash: #fafafa;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --small: 0.889rem;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
 }
 
 html {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--mono);
-  font-size: 17px;
-  line-height: 1.65;
-}
-
-body {
-  max-width: 76ch;
-  margin: 0 auto;
-  padding: 24px 16px;
+  background: #fff;
+  color: var(--text);
+  font: 112.5%/1.95 "Latin Fixes", "Hiragino Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
 }
 
 ::selection {
-  background: var(--green);
-  color: var(--bg);
+  background: var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+main {
+  width: min(34rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding: 13svh 0 4rem;
+}
+
+main:has(> .say) {
+  padding-top: 27svh;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5 {
-  color: var(--bright);
-  font-size: 1em;
-  margin: 2em 0 0.6em;
+h4 {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.35em;
+  margin-bottom: 1rem;
 }
-
-h1::before { content: "# "; color: var(--green); }
-h2::before { content: "## "; color: var(--green); }
-h3::before { content: "### "; color: var(--green); }
 
 b,
 strong {
-  color: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+p,
+ul,
+ol,
+dl,
+table,
+blockquote {
+  margin-bottom: 1.5rem;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
-  color: var(--bright);
-  text-decoration: underline dotted var(--dim);
-  text-underline-offset: 3px;
+  border-radius: 0.2rem;
+  color: var(--ink);
+  text-decoration: underline 1px dotted #a1a1aa;
+  text-underline-offset: 0.36em;
 }
 
-a:hover,
-a:focus-visible {
-  color: var(--bg);
-  background: var(--green);
-  text-decoration: none;
-  outline: none;
+a:hover {
+  text-decoration: underline 1px solid;
 }
 
-header {
-  border-bottom: 1px dotted var(--dim);
-  padding-bottom: 12px;
+a:active {
+  color: var(--quiet);
 }
 
-.prompt {
-  text-decoration: none;
-  font-size: 1.15em;
+.say {
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1rem + 0.9vw, 1.4rem);
+  font-weight: 300;
+  line-height: 2;
 }
 
-.prompt:hover,
-.prompt:focus-visible {
-  background: none;
-  color: var(--bright);
-}
-
-.user,
-.host { color: var(--green); }
-.path { color: var(--amber); }
-
-.cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  vertical-align: text-bottom;
-  background: var(--green);
-  animation: blink 1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
-}
-
-header nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-top: 8px;
-}
-
-header nav a::before { content: "["; color: var(--dim); }
-header nav a::after { content: "]"; color: var(--dim); }
-header nav a { text-decoration: none; }
-
-main > h1:first-child {
-  margin-top: 1.2em;
-}
-
-.ls {
-  list-style: none;
+.posts {
   padding: 0;
+  list-style: none;
 }
 
-.ls li {
-  display: flex;
-  gap: 2ch;
+.say + h2 {
+  margin: 4.5rem 0 0.4rem;
 }
 
+.posts li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  margin-inline: -1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.8rem;
+}
+
+.posts li:hover {
+  background: var(--wash);
+}
+
+.posts a {
+  text-decoration: none;
+}
+
+.posts a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.8rem;
+}
+
+.posts a:focus-visible {
+  outline: 0;
+}
+
+.posts a:focus-visible::after {
+  outline: 2px solid var(--ink);
+}
+
+.posts p {
+  grid-column: 1 / -1;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.posts p,
 time,
 .meta {
-  color: var(--dim);
-  white-space: nowrap;
+  color: var(--quiet);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
 }
 
-.tag {
-  color: var(--amber);
-  margin-left: 1ch;
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  margin-bottom: 3rem;
 }
 
-.tag::before { content: "#"; }
+.meta a {
+  color: inherit;
+}
+
+article h1 {
+  margin-bottom: 0.6rem;
+  font-size: 1.5rem;
+}
+
+article h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.2rem;
+}
+
+article :is(h3, h4) {
+  margin: 2.5rem 0 0.6rem;
+}
 
 blockquote {
-  margin: 1em 0;
-  padding-left: 2ch;
-  border-left: 1px dotted var(--green);
-  color: #aaa;
-}
-
-pre {
-  overflow-x: auto;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--line);
+  color: var(--quiet);
 }
 
 code {
-  color: var(--amber);
+  font: 0.86em var(--mono);
 }
 
-pre code {
-  color: inherit;
+:not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+  background: #f4f4f5;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:is(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 img {
   max-width: 100%;
+  height: auto;
 }
 
 hr {
+  width: 3rem;
+  margin: 3rem auto;
   border: 0;
-  border-top: 1px dotted var(--dim);
-}
-
-.post {
-  display: flex;
-  flex-direction: column;
+  border-top: 1px solid var(--line);
 }
 
 figure {
-  align-self: center;
+  width: fit-content;
+  margin: 2.5rem auto;
+  color: var(--quiet);
+  font-size: var(--small);
   text-align: center;
-  font-style: italic;
+}
+
+.block {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
 }
 
 #prev-next {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2ch;
-  margin-top: 40px;
+  gap: 1rem 2rem;
+  margin-top: 4rem;
+  font-size: var(--small);
 }
 
-.block {
-  border: 1px dotted var(--fg);
-  padding: 5px 15px;
-  margin: 1em 0;
+#prev-next a {
+  display: inline-block;
 }
 
-.block h1 {
-  font-size: 1em;
-  margin: 0.5em 0 0;
-}
-
-.small {
-  font-size: 0.8em;
-}
-
-footer {
-  margin-top: 48px;
+body > nav {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--dim);
+  flex-wrap: wrap;
+  justify-content: center;
+  width: fit-content;
+  max-width: calc(100% - 0.75rem);
+  margin: 0 auto 2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.7rem;
+  background: #fff;
+  font-size: var(--small);
+  line-height: 1.5;
+  view-transition-name: menu;
 }
 
-footer pre {
-  border: 0;
-  margin: 0;
+body > nav a {
+  position: relative;
+  isolation: isolate;
+  padding: 0.65rem clamp(0.4rem, 9.3vw - 1.4rem, 1.1rem);
+  border-radius: inherit;
+  color: var(--quiet);
+  text-decoration: none;
 }
 
-.man-bar {
-  display: flex;
-  justify-content: space-between;
-  gap: 2ch;
-  color: var(--dim);
-  margin: 1.5em 0;
+body > nav a:focus-visible {
+  outline-offset: -2px;
 }
 
-.man h1,
-.man h2 {
-  font-size: 1em;
-  margin: 1.6em 0 0.4em;
+body > nav a:is(:hover, [aria-current="page"], [aria-current="true"]) {
+  color: var(--ink);
 }
 
-.man h1::before,
-.man h2::before {
-  content: none;
+body > nav a:is([aria-current="page"], [aria-current="true"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #f4f4f5;
+  view-transition-name: here;
 }
 
-.man > div > :not(h1) {
-  margin-left: 4ch;
+/* The menu floats only where there is room for it. In em, so large text and page zoom count too. */
+@media (min-width: 20em) and (min-height: 28em) {
+  html {
+    scroll-padding-bottom: 8rem;
+  }
+
+  main {
+    padding-bottom: 10rem;
+  }
+
+  body > nav {
+    position: fixed;
+    z-index: 1;
+    inset: auto 0 1.5rem;
+    margin-bottom: 0;
+  }
+
+  /* The page dissolves before it reaches the menu, so no line is ever cut by it. */
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: 1;
+    inset: auto 0 0;
+    height: 8.5rem;
+    background: linear-gradient(rgb(255 255 255 / 0), #fff 45%);
+    pointer-events: none;
+  }
 }
 
-.man h2 {
-  color: var(--green);
-  margin-top: 1em;
+/* Standalone small links answer to a 44px tap without growing on screen. */
+@media (pointer: coarse) {
+  :is(.meta, #prev-next) a {
+    position: relative;
+  }
+
+  :is(.meta, #prev-next) a::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
 }
 
-.man h2 a {
-  color: inherit;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* The old page leaves before the new one arrives, so two texts never overlap. */
+  ::view-transition-old(root) {
+    animation-duration: 0.1s;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+    animation-delay: 0.1s;
+  }
+
+  ::view-transition-group(here) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* The highlight slides on top of the menu, so it must not hide the words. */
+    mix-blend-mode: multiply;
+  }
 }
 
-.man h2 + p {
-  margin-top: 0;
-  margin-left: 8ch;
+@media (max-width: 760px) {
+  html {
+    font-size: 106.25%;
+  }
+
+  .posts li {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-@media (max-width: 480px) {
-  .man > div > :not(h1) { margin-left: 2ch; }
-  .man h2 + p { margin-left: 4ch; }
-  .man-bar span:nth-child(2) { display: none; }
+@media print {
+  body > nav,
+  body::before {
+    display: none;
+  }
 }
