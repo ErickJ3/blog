@@ -26,6 +26,7 @@
 		<meta property="og:url" content="$site.host_url.addPath($page.link())">
 		<meta property="og:locale" content="en_US">
 		<meta name="twitter:card" content="summary">
+		<link rel="icon" type="image/svg+xml" href="$site.asset('favicon.svg').link()">
 		<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 		<link type="text/css" rel="stylesheet" href="$site.asset('style.css').link()">
 		<link type="text/css" rel="stylesheet" href="$site.asset('highlight.css').link()">
