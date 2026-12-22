@@ -274,40 +274,78 @@ body > nav {
   width: fit-content;
   max-width: calc(100% - 0.75rem);
   margin: 0 auto 2rem;
-  padding: 0.25rem;
-  border: 1px solid var(--line);
-  border-radius: 1.7rem;
-  background: #fff;
   font-size: var(--small);
   line-height: 1.5;
   view-transition-name: menu;
 }
 
-body > nav a {
-  position: relative;
-  isolation: isolate;
-  padding: 0.65rem clamp(0.4rem, 9.3vw - 1.4rem, 1.1rem);
-  border-radius: inherit;
-  color: var(--quiet);
-  text-decoration: none;
+body > nav,
+#menu {
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.7rem;
+  background: #fff;
 }
 
-body > nav a:focus-visible {
+body > nav :is(a, button) {
+  padding: 0.65rem clamp(0.4rem, 9.3vw - 1.4rem, 1.1rem);
+  border: 0;
+  border-radius: 1.45rem;
+  background: none;
+  color: var(--quiet);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The open menu covers its own button, so the focus ring of that button shows on close, in the same place. */
+body > nav :is(a, button):focus-visible,
+body > nav > button:focus-visible + #menu > button {
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 
-body > nav a:is(:hover, [aria-current="page"], [aria-current="true"]) {
+body > nav button,
+body > nav a:hover,
+body > nav a:is([aria-current="page"], [aria-current="true"]) {
   color: var(--ink);
 }
 
-body > nav a:is([aria-current="page"], [aria-current="true"])::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
+body > nav a:is([aria-current="page"], [aria-current="true"]) {
   background: #f4f4f5;
-  view-transition-name: here;
+}
+
+body > nav button:hover {
+  background: var(--wash);
+}
+
+body > nav button:active {
+  background: var(--line);
+}
+
+/* Without room to float, or without popover support, the links stay in plain sight. */
+body > nav button {
+  display: none;
+}
+
+#menu,
+#menu > div {
+  display: contents;
+}
+
+/* A phone can be turned sideways with the menu open, and then it stays as a row at the bottom. */
+#menu {
+  margin: auto auto 0.5rem;
+}
+
+#menu:popover-open {
+  display: flex;
+}
+
+/* An open popover is drawn apart from its parents, so this hides only the button under it. */
+body > nav:has(:popover-open) {
+  opacity: 0;
 }
 
 /* The menu floats only where there is room for it. In em, so large text and page zoom count too. */
@@ -320,11 +358,12 @@ body > nav a:is([aria-current="page"], [aria-current="true"])::before {
     padding-bottom: 10rem;
   }
 
-  body > nav {
+  body > nav,
+  #menu {
     position: fixed;
     z-index: 1;
     inset: auto 0 1.5rem;
-    margin-bottom: 0;
+    margin: 0 auto;
   }
 
   /* The page dissolves before it reaches the menu, so no line is ever cut by it. */
@@ -336,6 +375,73 @@ body > nav a:is([aria-current="page"], [aria-current="true"])::before {
     height: 8.5rem;
     background: linear-gradient(rgb(255 255 255 / 0), #fff 45%);
     pointer-events: none;
+  }
+
+  /* Closed and open are the same box in the same place, so the button seems to grow into the menu. */
+  @supports selector(:popover-open) {
+    body > nav,
+    #menu {
+      width: 7rem;
+    }
+
+    body > nav button {
+      display: block;
+      position: relative;
+      width: 100%;
+      padding-inline: 2.7rem 0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    /* Both buttons keep the icon in the same place, so the bars of menu seem to turn into the x of close. */
+    body > nav button::before,
+    body > nav button::after {
+      content: "";
+      position: absolute;
+      inset: calc(50% - 0.05em) auto auto 1.25rem;
+      width: 0.95rem;
+      border-top: 0.1em solid;
+      translate: 0 -0.2rem;
+    }
+
+    body > nav button::after {
+      translate: 0 0.2rem;
+    }
+
+    #menu:popover-open > button::before {
+      translate: 0;
+      rotate: 45deg;
+    }
+
+    #menu:popover-open > button::after {
+      translate: 0;
+      rotate: -45deg;
+    }
+
+    /* Aligned to the end, or the spare height stretches the last row and close moves while the list grows. */
+    #menu {
+      display: none;
+      grid-template-rows: 0fr auto;
+      align-content: end;
+    }
+
+    #menu:popover-open {
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    #menu > div {
+      display: grid;
+      align-content: end;
+      min-height: 0;
+      overflow: clip;
+    }
+
+    #menu > div::after {
+      content: "";
+      margin: 0.25rem 0.85rem 0;
+      border-top: 1px solid var(--line);
+    }
   }
 }
 
@@ -370,11 +476,50 @@ body > nav a:is([aria-current="page"], [aria-current="true"])::before {
     animation-delay: 0.1s;
   }
 
-  ::view-transition-group(here) {
-    animation-duration: 0.35s;
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-    /* The highlight slides on top of the menu, so it must not hide the words. */
-    mix-blend-mode: multiply;
+  /* While pages change, the button is solid from the first frame and only the open list fades. */
+  ::view-transition-old(menu) {
+    display: none;
+  }
+
+  ::view-transition-new(menu) {
+    animation: none;
+  }
+
+  #menu {
+    transition: grid-template-rows 0.2s ease-in-out, display 0.2s, overlay 0.2s;
+    transition-behavior: allow-discrete;
+  }
+
+  #menu:popover-open {
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* The bars meet before they turn, and turn back before they part. Both at once would look like an arrow. */
+  #menu > button::before,
+  #menu > button::after {
+    transition: rotate 0.1s ease-in, translate 0.1s 0.1s ease-out;
+  }
+
+  #menu:popover-open > button::before,
+  #menu:popover-open > button::after {
+    transition: translate 0.12s ease-in, rotate 0.23s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @starting-style {
+    #menu:popover-open {
+      grid-template-rows: 0fr auto;
+    }
+
+    #menu:popover-open > button::before {
+      translate: 0 -0.2rem;
+      rotate: 0deg;
+    }
+
+    #menu:popover-open > button::after {
+      translate: 0 0.2rem;
+      rotate: 0deg;
+    }
   }
 }
 

@@ -42,11 +42,21 @@
 			<super>
 		</main>
 		<nav aria-label="Site">
-			<a href="$site.page('').link()" aria-current="$page.link().eql('/').then('page', 'false')">home</a>
-			<a href="$site.page('blog').link()" aria-current="$page.link().eql('/blog/').then('page', $page.link().startsWith('/blog/').or($page.link().eql('/categories/')).then('true', 'false'))">posts</a>
-			<a href="$site.page('notes').link()" aria-current="$page.link().eql('/notes/').then('page', 'false')">notes</a>
-			<a href="$site.page('about').link()" aria-current="$page.link().eql('/about/').then('page', 'false')">about</a>
-			<a href="https://github.com/ErickJ3">github</a>
+			<button type="button" popovertarget="menu">menu</button>
+			<div id="menu" popover>
+				<div>
+					<a href="$site.page('').link()" aria-current="$page.link().eql('/').then('page', 'false')">home</a>
+					<a href="$site.page('blog').link()" aria-current="$page.link().eql('/blog/').then('page', $page.link().startsWith('/blog/').or($page.link().eql('/categories/')).then('true', 'false'))">posts</a>
+					<a href="$site.page('notes').link()" aria-current="$page.link().eql('/notes/').then('page', 'false')">notes</a>
+					<a href="$site.page('about').link()" aria-current="$page.link().eql('/about/').then('page', 'false')">about</a>
+					<a href="https://github.com/ErickJ3">github</a>
+				</div>
+				<button type="button" popovertarget="menu" tabindex="-1">close</button>
+			</div>
 		</nav>
+		<script>
+			// Browsers keep the page as it was left, so going back would show the menu still open.
+			addEventListener("pagehide", () => document.querySelector("#menu").hidePopover?.());
+		</script>
 	</body>
 </html>
