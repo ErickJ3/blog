@@ -1,0 +1,8 @@
+<extend template="base.shtml">
+<head id="head">
+	<meta name="robots" content="noindex">
+</head>
+<main id="main">
+	<h1 :text="$page.title"></h1>
+	<p class="say">This message did not reach its destination.</p>
+</main>

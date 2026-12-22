@@ -1,0 +1,11 @@
+---
+.title = "not found",
+.description = "There is nothing at this address.",
+.date = .date("2026-12-22T00:00:00"),
+.layout = "404.shtml",
+.alternatives = [.{
+    .name = "not-found",
+    .layout = "404.shtml",
+    .output = "/404.html",
+}],
+---
