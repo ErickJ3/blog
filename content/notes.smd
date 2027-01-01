@@ -1,7 +1,19 @@
 ---
 .title = "notes",
 .description = "Quick thoughts by Erick Jesus, newest first.",
-.date = .date("2026-12-22T00:00:00"),
+.date = .date("2027-01-01T00:00:00"),
 .layout = "notes.shtml",
 // Newest note goes first: a "# 2026.12.23" line, then the text.
 ---
+
+# 2027.01.01
+
+## Chasing instructions
+
+While profiling Watchexec, I found a hot path doing the same work over and over. Removing that redundancy cut the instruction count by 36–47% ([PR #1272](https://github.com/watchexec/watchexec/pull/1272)).
+
+The fix was simple. Finding it wasn't.
+
+Why can't I just select a function and see where all those instructions go?
+
+A great way to start the year :)
